@@ -231,4 +231,70 @@
       filter.hidden = false;
     }
   }
+  // 12. Free page check: ten questions, score out of 100, three weakest chapters. Nothing leaves the browser.
+  const check = document.querySelector('[data-check]');
+  if (check) {
+    const qs = [...check.querySelectorAll('.q')];
+    const ring = check.querySelector('[data-ring]');
+    const C = 2 * Math.PI * 52;
+    const out = s => check.querySelector(s);
+    const notes = {
+      1: 'Find the step where shoppers leave before changing anything else.',
+      2: 'Help shoppers pick between similar products without opening every page.',
+      3: 'Answer size, fit and compatibility before the shopper has to ask.',
+      4: 'Show scale, detail and use, and put the specs in plain text.',
+      5: 'Make who you are, how to reach you and how returns work easy to find.',
+      6: 'Show the full cost to the door before checkout.',
+      7: 'Make reordering on a phone take a few taps.',
+      8: 'Walk through your own checkout on a phone and note every stop.',
+      9: 'Write down what you expect from a change, then check it on a set date.'
+    };
+    const update = () => {
+      let sum = 0, answered = 0;
+      const byCh = new Map();
+      qs.forEach((q, i) => {
+        const v = q.querySelector('input:checked');
+        q.classList.toggle('is-answered', !!v);
+        const val = v ? +v.value : null;
+        if (v) { answered++; sum += val; }
+        const ch = +q.dataset.ch;
+        const cur = byCh.get(ch) || { ch, title: q.dataset.title, val: 0, n: 0, order: i, missing: 0 };
+        cur.val += val ?? 0; cur.n++; if (val === null) cur.missing++;
+        byCh.set(ch, cur);
+      });
+      out('[data-progress]').textContent = answered + ' of 10 answered';
+      const done = answered === qs.length;
+      const score = Math.round(sum / (qs.length * 2) * 100);
+      out('[data-score]').textContent = done ? score : '–';
+      ring.style.strokeDashoffset = done ? (C * (1 - score / 100)).toFixed(1) : C.toFixed(1);
+      out('[data-result]').hidden = !done;
+      if (!done) return;
+      out('[data-verdict]').textContent = score >= 85 ? 'Your page already covers most of the checks.' : score >= 55 ? 'A solid base with clear gaps to close.' : 'Several basics are missing. Start with the chapters below.';
+      const weak = [...byCh.values()].map(c => ({ ...c, r: c.val / (c.n * 2) })).filter(c => c.r < 1)
+        .sort((a, b) => a.r - b.r || a.order - b.order).slice(0, 3);
+      const list = out('[data-weak]');
+      list.replaceChildren(...(weak.length ? weak : [{ ch: 9, title: 'Did the change help enough to keep it?', all: true }]).map(c => {
+        const li = document.createElement('li'); const b = document.createElement('b');
+        b.textContent = 'Chapter ' + c.ch + ' · ' + c.title; li.append(b, c.all ? 'You answered yes to every check. Chapter nine shows how to test whether your next change is worth keeping.' : notes[c.ch]);
+        return li;
+      }));
+    };
+    check.addEventListener('change', update);
+    check.addEventListener('submit', e => e.preventDefault());
+    check.querySelector('[data-check-reset]').addEventListener('click', () => { check.reset(); update(); qs[0].querySelector('input').focus(); });
+    ring.style.strokeDasharray = C.toFixed(1);
+    update();
+  }
+
+  // 13. Before / after slider. The range input drives it, so keyboard and touch both work.
+  document.querySelectorAll('[data-ba]').forEach(ba => {
+    const r = ba.querySelector('.ba-range');
+    const set = () => ba.style.setProperty('--pos', r.value + '%');
+    const stage = ba.querySelector('.ba-stage');
+    r.addEventListener('input', () => { stage.classList.remove('is-anim'); set(); });
+    ba.querySelectorAll('[data-ba-show]').forEach(btn => btn.addEventListener('click', () => {
+      stage.classList.toggle('is-anim', !reduce); r.value = btn.dataset.baShow; set();
+    }));
+    set();
+  });
 })();

@@ -26,10 +26,10 @@
 <script>(function(d){var r=d.documentElement;if('IntersectionObserver' in window&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){r.classList.add('motion');setTimeout(function(){if(!r.classList.contains('motion-ready'))r.classList.remove('motion')},2500)}})(document)</script>
 <link rel="preload" href="../../assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/nv.css?v=20261128">
+<link rel="stylesheet" href="../../assets/css/nv.css?v=20261129">
 <script defer src="../../assets/js/site-config.js?v=20261126"></script>
 <script defer src="../../assets/js/site.js"></script>
-<script defer src="../../assets/js/nv.js?v=20261127"></script>
+<script defer src="../../assets/js/nv.js?v=20261129"></script>
 <script defer src="../../assets/js/pixel-config.js"></script>
 <script defer src="../../assets/js/consent.js"></script>
 </head>
@@ -42,6 +42,7 @@
     <a class="wordmark" href="../../index.html">Nerovique</a>
     <nav class="site-nav" aria-label="Main">
       <a href="#inside">Inside</a>
+      <a class="hide-sm" href="#check">Free check</a>
       <a href="#samples">Samples</a>
       <a class="hide-sm" href="#research">Sources</a>
       <a class="hide-sm" href="#faq">FAQ</a>
@@ -171,6 +172,63 @@
 
   
   <!-- CASE · interactive break-even explorer built on the chapter six example -->
+  <!-- BEFORE / AFTER -->
+  <section class="sand section" id="compare" aria-labelledby="compare-title">
+    <div class="wrap">
+      <div class="head head--center" data-reveal>
+        <p class="eyebrow">One page, nine questions</p>
+        <h2 id="compare-title">Before and <em>after</em></h2>
+        <p>A fictional product page, first as many stores publish it, then after working through the book’s checks. Drag the handle to compare.</p>
+      </div>
+      <figure class="ba" data-ba data-reveal style="--pos:50%">
+        <div class="ba-stage">
+          <div class="ba-layer ba-before" aria-label="Before">
+            <div class="mock">
+              <div class="mock-bar"><i></i><i></i><i></i><span>fictional-store.example / kettle</span></div>
+              <div class="mock-body">
+                <div class="mock-media"><div class="mock-photo mock-photo--flat"><svg class="kettle" viewBox="0 0 120 100" aria-hidden="true"><path d="M30 88h52c6 0 9-4 9-10l-4-34c-1-8-7-13-15-13H42c-8 0-14 5-15 13l-4 34c0 6 3 10 7 10z" fill="currentColor"/><path d="M27 52C14 52 8 40 6 26c-1-5-3-8-6-9" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M89 40c10 0 15 8 15 18s-5 18-15 18" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><rect x="40" y="22" width="32" height="7" rx="3" fill="currentColor"/><circle cx="56" cy="17" r="5" fill="currentColor"/></svg></div></div>
+                <div class="mock-info">
+                  <p class="mock-kicker">New arrival</p>
+                  <h3>Premium Kettle</h3>
+                  <p class="mock-price">$48</p>
+                  <p class="mock-text">The best kettle for every kitchen. Quality you can feel. Order today.</p>
+                  <span class="mock-btn">Add to cart</span>
+                  <p class="mock-fine">Shipping calculated at checkout.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="ba-layer ba-after" aria-label="After">
+            <div class="mock">
+              <div class="mock-bar"><i></i><i></i><i></i><span>fictional-store.example / kettle</span></div>
+              <div class="mock-body">
+                <div class="mock-media">
+                  <div class="mock-photo"><svg class="kettle" viewBox="0 0 120 100" aria-hidden="true"><path d="M30 88h52c6 0 9-4 9-10l-4-34c-1-8-7-13-15-13H42c-8 0-14 5-15 13l-4 34c0 6 3 10 7 10z" fill="currentColor"/><path d="M27 52C14 52 8 40 6 26c-1-5-3-8-6-9" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M89 40c10 0 15 8 15 18s-5 18-15 18" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><rect x="40" y="22" width="32" height="7" rx="3" fill="currentColor"/><circle cx="56" cy="17" r="5" fill="currentColor"/></svg><span class="scale">22 cm</span></div>
+                  <div class="mock-thumbs"><i class="t1"></i><i class="t2"></i><i class="t3"></i></div>
+                  <span class="tag" style="--x:8%;--y:6%">Ch. 4</span>
+                </div>
+                <div class="mock-info">
+                  <p class="mock-kicker">Gooseneck pour-over kettle · 0.8 L</p>
+                  <h3>Gooseneck Kettle, Matte Black</h3>
+                  <ul class="mock-specs"><li>Stainless steel, 0.8 L</li><li>Gas, electric and induction</li><li>22 × 26 cm · 640 g</li></ul><span class="tag tag--in">Ch. 3</span>
+                  <div class="mock-cost"><span>Kettle $48</span><span>Shipping $5</span><b>Total to your door $53</b><span class="tag tag--in">Ch. 6</span></div>
+                  <span class="mock-btn mock-btn--on">Add to basket · $53 total</span>
+                  <p class="mock-fine">30-day returns · Reply within one working day · Who we are <span class="tag tag--in">Ch. 5</span></p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <label class="sr-only" for="ba-range">Compare before and after: 0 shows only after, 100 shows only before</label>
+          <input class="ba-range" id="ba-range" type="range" min="0" max="100" value="50">
+          <div class="ba-handle" aria-hidden="true"><span></span></div>
+          <button type="button" class="ba-label ba-label--l" data-ba-show="100">Before</button>
+          <button type="button" class="ba-label ba-label--r" data-ba-show="0">After</button>
+        </div>
+        <figcaption>Fictional store and product. The page shows what the checks ask for; it is not a measured result, and the book does not promise more sales.</figcaption>
+      </figure>
+    </div>
+  </section>
+
   <section class="dark section" id="case" aria-labelledby="case-title">
     <div class="grain" aria-hidden="true"></div>
     <div class="wrap case">
@@ -210,6 +268,113 @@
           <p class="calc-note">Plain arithmetic: orders × amount left per order. It does not predict how shoppers respond to an offer. <button type="button" class="linklike" data-reset>Reset to the book’s example</button></p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- FREE PAGE CHECK -->
+  <section class="section" id="check" aria-labelledby="check-title">
+    <div class="wrap">
+      <div class="head head--center" data-reveal>
+        <p class="eyebrow">Free · two minutes</p>
+        <h2 id="check-title">Check your <em>product page</em></h2>
+        <p>Ten questions taken from the book’s nine chapters. Answer for one product page you know well. You get a score out of 100 and the three chapters to read first.</p>
+      </div>
+      <form class="check" data-check novalidate>
+        <div class="check-qs">
+          <fieldset class="q" data-ch="1" data-title="Where does the purchase break down?">
+            <legend><span class="q-n">01</span>Do you know at which step most shoppers leave: product page, basket or checkout?</legend>
+            <div class="q-opts">
+              <label><input type="radio" name="q1" value="2"><span>Yes</span></label>
+              <label><input type="radio" name="q1" value="1"><span>Partly</span></label>
+              <label><input type="radio" name="q1" value="0"><span>No</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="q" data-ch="2" data-title="Which options belong on the shortlist?">
+            <legend><span class="q-n">02</span>If you sell similar products, can a shopper tell which one is right for them without opening every page?</legend>
+            <div class="q-opts">
+              <label><input type="radio" name="q2" value="2"><span>Yes</span></label>
+              <label><input type="radio" name="q2" value="1"><span>Partly</span></label>
+              <label><input type="radio" name="q2" value="0"><span>No</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="q" data-ch="3" data-title="Will this fit me?">
+            <legend><span class="q-n">03</span>Does the page answer size, fit or compatibility questions before the shopper buys?</legend>
+            <div class="q-opts">
+              <label><input type="radio" name="q3" value="2"><span>Yes</span></label>
+              <label><input type="radio" name="q3" value="1"><span>Partly</span></label>
+              <label><input type="radio" name="q3" value="0"><span>No</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="q" data-ch="4" data-title="What can the buyer inspect from a screen?">
+            <legend><span class="q-n">04</span>Do your photos show scale, close detail and the product in use, not only one cut-out shot?</legend>
+            <div class="q-opts">
+              <label><input type="radio" name="q4" value="2"><span>Yes</span></label>
+              <label><input type="radio" name="q4" value="1"><span>Partly</span></label>
+              <label><input type="radio" name="q4" value="0"><span>No</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="q" data-ch="4" data-title="What can the buyer inspect from a screen?">
+            <legend><span class="q-n">05</span>Are the key specs written as text on the page: materials, dimensions, what is in the box?</legend>
+            <div class="q-opts">
+              <label><input type="radio" name="q5" value="2"><span>Yes</span></label>
+              <label><input type="radio" name="q5" value="1"><span>Partly</span></label>
+              <label><input type="radio" name="q5" value="0"><span>No</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="q" data-ch="5" data-title="Why should a first-time buyer trust this seller?">
+            <legend><span class="q-n">06</span>From the product page, can a first-time buyer find who you are, how to contact you and your return policy?</legend>
+            <div class="q-opts">
+              <label><input type="radio" name="q6" value="2"><span>Yes</span></label>
+              <label><input type="radio" name="q6" value="1"><span>Partly</span></label>
+              <label><input type="radio" name="q6" value="0"><span>No</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="q" data-ch="6" data-title="What will this basket actually cost?">
+            <legend><span class="q-n">07</span>Can the shopper see the full cost, including shipping and any fees, before checkout?</legend>
+            <div class="q-opts">
+              <label><input type="radio" name="q7" value="2"><span>Yes</span></label>
+              <label><input type="radio" name="q7" value="1"><span>Partly</span></label>
+              <label><input type="radio" name="q7" value="0"><span>No</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="q" data-ch="7" data-title="Can a returning customer reorder on a phone?">
+            <legend><span class="q-n">08</span>Can a returning customer reorder a product in a few taps on a phone?</legend>
+            <div class="q-opts">
+              <label><input type="radio" name="q8" value="2"><span>Yes</span></label>
+              <label><input type="radio" name="q8" value="1"><span>Partly</span></label>
+              <label><input type="radio" name="q8" value="0"><span>No</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="q" data-ch="8" data-title="Why did the customer stop at checkout?">
+            <legend><span class="q-n">09</span>Have you placed a test order through your own checkout on a phone in the last month?</legend>
+            <div class="q-opts">
+              <label><input type="radio" name="q9" value="2"><span>Yes</span></label>
+              <label><input type="radio" name="q9" value="1"><span>Partly</span></label>
+              <label><input type="radio" name="q9" value="0"><span>No</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="q" data-ch="9" data-title="Did the change help enough to keep it?">
+            <legend><span class="q-n">10</span>When you change the page, do you write down what you expect and check the result after a set time?</legend>
+            <div class="q-opts">
+              <label><input type="radio" name="q10" value="2"><span>Yes</span></label>
+              <label><input type="radio" name="q10" value="1"><span>Partly</span></label>
+              <label><input type="radio" name="q10" value="0"><span>No</span></label>
+            </div>
+          </fieldset>
+        </div>
+        <aside class="check-panel" aria-live="polite">
+          <div class="check-meter" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="track"/><circle cx="60" cy="60" r="52" class="fill" data-ring/></svg><div class="check-score"><b data-score>–</b><small>/ 100</small></div></div>
+          <p class="check-progress" data-progress>0 of 10 answered</p>
+          <div class="check-result" data-result hidden>
+            <p class="check-verdict" data-verdict></p>
+            <h3>Read these chapters first</h3>
+            <ol class="check-weak" data-weak></ol>
+            <a class="btn btn--copper btn--block" href="#buy">Get the book · USD 59.90 <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+          <p class="check-note">A self-check, not a prediction of sales. It counts how many of the book’s checks your page already meets. Your answers stay in this browser and are not sent or saved. <button type="button" class="linklike" data-check-reset>Start again</button></p>
+          <noscript><p class="check-note">The score needs JavaScript. The ten questions still work as a checklist.</p></noscript>
+        </aside>
+      </form>
     </div>
   </section>
 

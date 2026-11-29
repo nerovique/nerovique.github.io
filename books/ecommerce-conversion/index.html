@@ -26,9 +26,9 @@
 <script>(function(d){var r=d.documentElement;if('IntersectionObserver' in window&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){r.classList.add('motion');setTimeout(function(){if(!r.classList.contains('motion-ready'))r.classList.remove('motion')},2500)}})(document)</script>
 <link rel="preload" href="../../assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/nv.css?v=20261129">
+<link rel="stylesheet" href="../../assets/css/nv.css?v=20261130">
 <script defer src="../../assets/js/site-config.js?v=20261126"></script>
-<script defer src="../../assets/js/site.js"></script>
+<script defer src="../../assets/js/site.js?v=20261130"></script>
 <script defer src="../../assets/js/nv.js?v=20261129"></script>
 <script defer src="../../assets/js/pixel-config.js"></script>
 <script defer src="../../assets/js/consent.js"></script>
@@ -43,10 +43,10 @@
     <nav class="site-nav" aria-label="Main">
       <a href="#inside">Inside</a>
       <a class="hide-sm" href="#check">Free check</a>
-      <a href="#samples">Samples</a>
+      <a class="hide-xs" href="#samples">Samples</a>
       <a class="hide-sm" href="#research">Sources</a>
       <a class="hide-sm" href="#faq">FAQ</a>
-      <a class="nav-cta" href="#buy">Buy</a>
+      <a class="nav-cta" data-checkout="ecommerce-conversion" data-open-label="Buy now" data-closed-label="Buy" href="#buy">Buy</a>
     </nav>
   </div>
 </header>
@@ -64,13 +64,17 @@
       <p class="eyebrow">A field guide for store owners</p>
       <h1 id="title" data-split>The Science of <em>E-commerce</em> Conversion</h1>
       <p class="subtitle" data-reveal>Book &amp; AI Store Operator Toolkit</p>
-      <p class="lead" data-reveal>Help a shopper compare two products, check the fit and understand the final price. Then decide what evidence would justify changing your store.</p>
-      <div data-reveal>
+      <div class="quick-buy" data-reveal>
         <p class="price"><b>USD 59.90</b><span>One-time purchase · Digital download</span></p>
         <div class="actions">
-          <a class="btn" href="#buy">See what’s included <span class="arrow" aria-hidden="true">→</span></a>
-          <a class="btn btn--ghost" href="#samples">Read sample pages</a>
+          <a class="btn btn--copper" data-checkout="ecommerce-conversion" data-hero-cta aria-describedby="hero-checkout-note" href="#buy"><span data-label>Buy now · USD 59.90</span></a>
+          <a class="btn btn--ghost" href="#buy">See what’s included <span class="arrow" aria-hidden="true">→</span></a>
         </div>
+        <p class="buy-note" id="hero-checkout-note" hidden>Checkout is not open yet. Orders open as soon as payment processing is confirmed.</p>
+        <p class="quick-assure">Secure checkout by Polar · Download right after payment</p>
+      </div>
+      <p class="lead" data-reveal>Help a shopper compare two products, check the fit and understand the final price. Then decide what evidence would justify changing your store.</p>
+      <div data-reveal>
         <ul class="chips" aria-label="Formats">
           <li>Reader PDF</li><li>A4 print edition</li><li>Printable workbook</li><li>Offline worksheets</li>
         </ul>
@@ -616,8 +620,8 @@
 
 <div class="buybar" aria-label="Purchase shortcut">
   <div class="inner">
-    <div><b>USD 59.90</b><small>Book &amp; toolkit · one-time</small></div>
-    <a class="btn" href="#buy">View offer</a>
+    <div><b>USD 59.90</b><small>Book &amp; toolkit · <a href="#buy">see what’s included</a></small></div>
+    <a class="btn" data-checkout="ecommerce-conversion" data-open-label="Buy now" href="#buy"><span data-label>Buy now</span></a>
   </div>
 </div>
 

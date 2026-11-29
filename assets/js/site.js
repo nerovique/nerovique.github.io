@@ -13,29 +13,31 @@
     if (open) {
       el.href = url;
       el.removeAttribute('aria-disabled');
-      label.textContent = product.openLabel || label.textContent;
+      label.textContent = el.dataset.openLabel || product.openLabel || label.textContent;
     } else {
       el.setAttribute('aria-disabled', 'true');
       el.removeAttribute('href');
       el.setAttribute('role', 'link');
       el.tabIndex = 0;
-      label.textContent = product.closedLabel || 'Checkout not open yet';
+      label.textContent = el.dataset.closedLabel || product.closedLabel || 'Checkout not open yet';
       const note = document.getElementById(el.getAttribute('aria-describedby') || '');
       if (note) note.hidden = false;
     }
   });
 
-  // 2. Mobile buy bar: visible after the hero, hidden while the purchase panel is on screen.
+  // 2. Mobile buy bar: visible whenever the hero Buy button is off screen,
+  //    hidden while the hero button (fully) or the purchase panel is on screen.
   const bar = document.querySelector('.buybar');
-  const hero = document.querySelector('[data-hero]');
+  const hero = document.querySelector('[data-hero-cta]') || document.querySelector('[data-hero]');
   const buy = document.getElementById('buy');
   if (bar && hero && buy) {
     document.body.classList.add('has-buybar');
     const update = () => {
-      const pastHero = hero.getBoundingClientRect().bottom < 0;
+      const h = hero.getBoundingClientRect();
+      const heroOffscreen = !(h.top >= 0 && h.bottom <= innerHeight - 80); // not fully on screen
       const b = buy.getBoundingClientRect();
       const atBuy = b.top < innerHeight * .85 && b.bottom > 0;
-      const show = pastHero && !atBuy;
+      const show = heroOffscreen && !atBuy;
       bar.classList.toggle('is-visible', show);
       bar.inert = !show;
     };

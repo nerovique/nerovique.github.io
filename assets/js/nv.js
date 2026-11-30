@@ -286,11 +286,28 @@
     update();
   }
 
-  // 13. Before / after slider. The range input drives it, so keyboard and touch both work.
+  // 13. Before / after slider. Pointer events drive dragging (mouse, touch, pen) on the whole picture;
+  //     the hidden range input keeps keyboard and screen-reader control.
   document.querySelectorAll('[data-ba]').forEach(ba => {
     const r = ba.querySelector('.ba-range');
-    const set = () => ba.style.setProperty('--pos', r.value + '%');
     const stage = ba.querySelector('.ba-stage');
+    const set = () => ba.style.setProperty('--pos', r.value + '%');
+    const fromX = x => {
+      const b = stage.getBoundingClientRect();
+      r.value = Math.round(Math.max(0, Math.min(1, (x - b.left) / b.width)) * 100);
+      set();
+    };
+    let dragging = false;
+    stage.addEventListener('pointerdown', e => {
+      if (e.button !== 0 || e.target.closest('[data-ba-show]')) return;
+      dragging = true; stage.classList.remove('is-anim'); stage.classList.add('is-dragging');
+      stage.setPointerCapture(e.pointerId); fromX(e.clientX);
+    });
+    stage.addEventListener('pointermove', e => { if (dragging) fromX(e.clientX); });
+    const stop = e => { if (!dragging) return; dragging = false; stage.classList.remove('is-dragging'); try { stage.releasePointerCapture(e.pointerId); } catch (_) {} };
+    stage.addEventListener('pointerup', stop);
+    stage.addEventListener('pointercancel', stop);
+    stage.addEventListener('lostpointercapture', () => { dragging = false; stage.classList.remove('is-dragging'); });
     r.addEventListener('input', () => { stage.classList.remove('is-anim'); set(); });
     ba.querySelectorAll('[data-ba-show]').forEach(btn => btn.addEventListener('click', () => {
       stage.classList.toggle('is-anim', !reduce); r.value = btn.dataset.baShow; set();

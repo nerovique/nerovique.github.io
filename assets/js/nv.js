@@ -247,7 +247,8 @@
       6: 'Show the full cost to the door before checkout.',
       7: 'Make reordering on a phone take a few taps.',
       8: 'Walk through your own checkout on a phone and note every stop.',
-      9: 'Write down what you expect from a change, then check it on a set date.'
+      9: 'Write down what you expect from a change, then check it on a set date.',
+      10: 'Say what the product is, who it is for and why it is worth the price, backed by facts.'
     };
     const update = () => {
       let sum = 0, answered = 0;
@@ -273,9 +274,9 @@
       const weak = [...byCh.values()].map(c => ({ ...c, r: c.val / (c.n * 2) })).filter(c => c.r < 1)
         .sort((a, b) => a.r - b.r || a.order - b.order).slice(0, 3);
       const list = out('[data-weak]');
-      list.replaceChildren(...(weak.length ? weak : [{ ch: 9, title: 'Did the change help enough to keep it?', all: true }]).map(c => {
+      list.replaceChildren(...(weak.length ? weak : [{ ch: 12, title: 'Which fifteen checks come first?', all: true }]).map(c => {
         const li = document.createElement('li'); const b = document.createElement('b');
-        b.textContent = 'Chapter ' + c.ch + ' · ' + c.title; li.append(b, c.all ? 'You answered yes to every check. Chapter nine shows how to test whether your next change is worth keeping.' : notes[c.ch]);
+        b.textContent = 'Chapter ' + c.ch + ' · ' + c.title; li.append(b, c.all ? 'You answered yes to all ten. Chapter twelve runs a deeper fifteen-check audit to find what to fix next.' : notes[c.ch]);
         return li;
       }));
     };

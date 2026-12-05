@@ -27,13 +27,14 @@
 <link rel="preload" href="../../assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/css/nv.css?v=20261130c">
+<link rel="stylesheet" href="../../assets/css/duo.css?v=20261205">
 <script defer src="../../assets/js/site-config.js?v=20261126"></script>
 <script defer src="../../assets/js/site.js?v=20261130"></script>
 <script defer src="../../assets/js/nv.js?v=20261130c"></script>
 <script defer src="../../assets/js/pixel-config.js"></script>
 <script defer src="../../assets/js/consent.js"></script>
 </head>
-<body data-accent="copper">
+<body data-accent="copper" data-duo="emerald">
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"></div>
 
@@ -43,7 +44,6 @@
     <nav class="site-nav" aria-label="Main">
       <a href="#inside">Inside</a>
       <a class="hide-sm" href="#check">Free check</a>
-      <a class="hide-xs" href="#samples">Samples</a>
       <a class="hide-sm" href="#research">Sources</a>
       <a class="hide-sm" href="#faq">FAQ</a>
       <a class="nav-cta" data-checkout="ecommerce-conversion" data-open-label="Buy now" data-closed-label="Buy" href="#buy">Buy</a>
@@ -178,9 +178,8 @@
   </section>
 
   
-  <!-- CASE · interactive break-even explorer built on the chapter six example -->
   <!-- BEFORE / AFTER -->
-  <section class="sand section" id="compare" aria-labelledby="compare-title">
+  <section class="section tone-2" id="compare" aria-labelledby="compare-title">
     <div class="wrap">
       <div class="head head--center" data-reveal>
         <p class="eyebrow">One page, the book’s checks</p>
@@ -236,47 +235,6 @@
     </div>
   </section>
 
-  <section class="dark section" id="case" aria-labelledby="case-title">
-    <div class="grain" aria-hidden="true"></div>
-    <div class="wrap case">
-      <div data-reveal>
-        <p class="eyebrow">Inside chapter six</p>
-        <h2 id="case-title">What will this basket <em>actually cost?</em></h2>
-        <p>A fictional coffee offer leaves $24 per order today and $21 with a new shipping offer. How many orders would cover the difference?</p>
-        <p class="math">100 × $24 = $2,400</p>
-        <p>At $21 each, 114 orders fall $6 short. The 115th clears the target. Use the worksheet to change the carrier cost and check the threshold yourself.</p>
-      </div>
-      <div class="calc" data-calc data-reveal>
-        <div class="calc-head">
-          <h3>Try the threshold</h3>
-          <small>Fictional figures</small>
-        </div>
-        <div class="field">
-          <label for="calc-a">Left per order today</label>
-          <output id="out-a" for="calc-a">$24</output>
-          <input type="range" id="calc-a" min="5" max="60" step="1" value="24">
-        </div>
-        <div class="field">
-          <label for="calc-b">Left per order with the new offer</label>
-          <output id="out-b" for="calc-b">$21</output>
-          <input type="range" id="calc-b" min="5" max="60" step="1" value="21">
-        </div>
-        <div class="field">
-          <label for="calc-n">Orders today</label>
-          <output id="out-n" for="calc-n">100</output>
-          <input type="range" id="calc-n" min="10" max="1000" step="10" value="100">
-        </div>
-        <div class="calc-result">
-          <div class="bars" aria-hidden="true">
-            <div class="bar"><em data-label="a" style="font-style:normal">100 × $24</em><span data-bar="a"></span></div>
-            <div class="bar is-b"><em data-label="b" style="font-style:normal">100 × $21</em><span data-bar="b" style="--v:.875"></span></div>
-          </div>
-          <p class="answer" data-answer aria-live="polite">To match <b>$2,400</b> at $21 per order you need <b>115</b> orders: <b>15</b> more, or +15%.</p>
-          <p class="calc-note">Plain arithmetic: orders × amount left per order. It does not predict how shoppers respond to an offer. <button type="button" class="linklike" data-reset>Reset to the book’s example</button></p>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- FREE PAGE CHECK -->
   <section class="section" id="check" aria-labelledby="check-title">
@@ -385,102 +343,38 @@
     </div>
   </section>
 
-  <!-- SAMPLES -->
-  <section class="sand section" id="samples" aria-labelledby="samples-title">
+
+  <!-- FIT -->
+  <section class="section tone-2" aria-labelledby="fit-title">
     <div class="wrap">
-      <div class="head head--center" data-reveal>
-        <p class="eyebrow">From the reader edition</p>
-        <h2 id="samples-title">Read two <em>sample pages</em></h2>
+    <div class="head" data-reveal>
+      <p class="eyebrow">Before you buy</p>
+      <h2 id="fit-title">Is this guide <em>for you?</em></h2>
+    </div>
+    <div class="fit" data-reveal-group>
+      <div class="yes">
+        <h3>Written for</h3>
+        <ul>
+          <li>Independent store owners and operators</li>
+          <li>Small e-commerce teams</li>
+          <li>People evaluating a store’s product-page, offer or checkout decisions</li>
+          <li>Beginners who want to start with worksheets and fictional cases</li>
+          <li>E-commerce and conversion consultants reviewing client stores</li>
+        </ul>
       </div>
-      <div class="samples" data-reveal-group>
-        <figure class="sample">
-          <button type="button" data-lightbox="../../assets/img/sample-start-here-960.webp" data-caption="Reader · page 2 · Choose one problem" aria-label="Enlarge Reader page 2, Choose one problem">
-            <img src="../../assets/img/sample-start-here-480.webp" srcset="../../assets/img/sample-start-here-480.webp 480w, ../../assets/img/sample-start-here-960.webp 960w" sizes="(max-width: 380px) 90vw, (max-width: 720px) 45vw, 440px" width="480" height="729" loading="lazy" decoding="async" alt="Reader page 2, Choose one problem: a list of eleven store problems, each linking to a route through the book">
-          </button>
-          <figcaption>
-            <small>Reader · page 2</small>
-            <h3>Choose one problem</h3>
-            <p>Pick one product, one shopper task and one observable outcome, then follow the route.</p>
-            <a href="../../assets/img/sample-start-here-960.webp">Open full page</a>
-          </figcaption>
-        </figure>
-        <figure class="sample">
-          <button type="button" data-lightbox="../../assets/img/sample-coffee-offer-960.webp" data-caption="Reader · page 27 · Compare two coffee baskets" aria-label="Enlarge Reader page 27, Compare two coffee baskets">
-            <img src="../../assets/img/sample-coffee-offer-480.webp" srcset="../../assets/img/sample-coffee-offer-480.webp 480w, ../../assets/img/sample-coffee-offer-960.webp 960w" sizes="(max-width: 380px) 90vw, (max-width: 720px) 45vw, 440px" width="480" height="729" loading="lazy" decoding="async" alt="Reader page 27, Compare two coffee baskets: a per-order table and a bar chart showing $24 contribution for basket A and $21 for basket B">
-          </button>
-          <figcaption>
-            <small>Reader · page 27</small>
-            <h3>Compare two coffee baskets</h3>
-            <p>A per-order table, a contribution chart and the volume needed to break even.</p>
-            <a href="../../assets/img/sample-coffee-offer-960.webp">Open full page</a>
-          </figcaption>
-        </figure>
+      <div class="no">
+        <h3>Not the right fit if you want</h3>
+        <ul>
+          <li>A guaranteed conversion lift</li>
+          <li>An automatic storefront fixer</li>
+          <li>A done-for-you agency</li>
+          <li>AI that manages a live store unattended</li>
+        </ul>
       </div>
+    </div>
     </div>
   </section>
 
-  <!-- <div data-reveal>
-      <p class="research-label">Studies published in</p>
-      <ul class="journals">
-        <li>Marketing Science<small>×5</small></li>
-        <li>Information Systems Research<small>×3</small></li>
-        <li>MIS Quarterly<small>×2</small></li>
-        <li>Journal of Consumer Research</li>
-        <li>Journal of Marketing Research</li>
-        <li>Journal of Management Information Systems</li>
-        <li>Manufacturing &amp; Service Operations Management</li>
-        <li>Journal of Retailing</li>
-        <li>Experimental Economics</li>
-        <li>Data Mining and Knowledge Discovery</li>
-        <li>Journal of Innovation &amp; Knowledge</li>
-      </ul>
-      <p class="research-label">Industry research</p>
-      <ul class="journals">
-        <li>Baymard Institute<small>×4</small></li>
-        <li>Klaviyo</li>
-        <li>Google &amp; Deloitte</li>
-        <li>Spiegel Research Center</li>
-        <li>Nielsen Norman Group</li>
-        <li>Shopify</li>
-      </ul>
-      <p class="research-affil">Author affiliations noted in the book include Harvard Business School, Columbia Business School, Chicago Booth and UC Berkeley.</p>
-      <details class="sources">
-        <summary>See all 27 sources with links</summary>
-        <ol>
-          <li><b>S01</b> Gerald Häubl and Valerie Trifts (2000). Marketing Science. <a href="https://doi.org/10.1287/mksc.19.1.4.15178" rel="noopener" target="_blank">Consumer Decision Making in Online Shopping Environments: The Effects of Interactive Decision Aids</a></li>
-          <li><b>S02</b> Benjamin Scheibehenne, Rainer Greifeneder and Peter M. Todd (2010). Journal of Consumer Research. <a href="https://doi.org/10.1086/651235" rel="noopener" target="_blank">Can There Ever Be Too Many Options? A Meta-Analytic Review of Choice Overload</a></li>
-          <li><b>S03</b> Angelika Dimoka, Yili Hong and Paul A. Pavlou (2012). MIS Quarterly. <a href="https://doi.org/10.2307/41703461" rel="noopener" target="_blank">On Product Uncertainty in Online Markets: Theory and Evidence</a></li>
-          <li><b>S04</b> Yili (Kevin) Hong and Paul A. Pavlou (2014). Information Systems Research. <a href="https://doi.org/10.1287/isre.2014.0520" rel="noopener" target="_blank">Product Fit Uncertainty in Online Markets: Nature, Effects, and Antecedents</a></li>
-          <li><b>S05</b> Santiago Gallino and Antonio Moreno (2018). Manufacturing &amp; Service Operations Management. <a href="https://doi.org/10.1287/msom.2017.0686" rel="noopener" target="_blank">The Value of Fit Information in Online Retail: Evidence from a Randomized Field Experiment</a></li>
-          <li><b>S06</b> Shuai Yang and Guiyang Xiong (2019). Journal of Management Information Systems. <a href="https://doi.org/10.1080/07421222.2019.1628894" rel="noopener" target="_blank">Try It On! Contingency Effects of Virtual Fitting Rooms</a></li>
-          <li><b>S07</b> Pankaj C. Patel, Stefan Karlsson and Pejvak Oghazi (2025). Journal of Innovation &amp; Knowledge. <a href="https://doi.org/10.1016/j.jik.2025.100779" rel="noopener" target="_blank">Fits like a glove? Knowledge and use of size finders and high-end fashion retail returns</a></li>
-          <li><b>S08</b> Zhenhui Jiang and Izak Benbasat (2007). Information Systems Research. <a href="https://doi.org/10.1287/isre.1070.0124" rel="noopener" target="_blank">Research Note—Investigating the Influence of the Functional Mechanisms of Online Product Presentations</a></li>
-          <li><b>S09</b> Susan M. Mudambi and David Schuff (2010). MIS Quarterly. <a href="https://aisel.aisnet.org/misq/vol34/iss1/11/" rel="noopener" target="_blank">What Makes a Helpful Online Review? A Study of Customer Reviews on Amazon.com</a></li>
-          <li><b>S10</b> Judith A. Chevalier and Dina Mayzlin (2006). Journal of Marketing Research. <a href="https://doi.org/10.1509/jmkr.43.3.345" rel="noopener" target="_blank">The Effect of Word of Mouth on Sales: Online Book Reviews</a></li>
-          <li><b>S11</b> Paul Resnick, Richard Zeckhauser, John Swanson and Kate Lockwood (2006). Experimental Economics. <a href="https://doi.org/10.1007/s10683-006-4309-2" rel="noopener" target="_blank">The value of reputation on eBay: A controlled experiment</a></li>
-          <li><b>S12</b> John G. Lynch Jr. and Dan Ariely (2000). Marketing Science. <a href="https://doi.org/10.1287/mksc.19.1.83.15183" rel="noopener" target="_blank">Wine Online: Search Costs Affect Competition on Price, Quality, and Distribution</a></li>
-          <li><b>S13</b> Shelle Santana, Steven K. Dallas and Vicki G. Morwitz (2020). Marketing Science. <a href="https://doi.org/10.1287/mksc.2019.1207" rel="noopener" target="_blank">Consumer Reactions to Drip Pricing</a></li>
-          <li><b>S14</b> Tom Blake, Sarah Moshary, Kane Sweeney and Steve Tadelis (2021). Marketing Science. <a href="https://doi.org/10.1287/mksc.2020.1261" rel="noopener" target="_blank">Price Salience and Product Choice</a></li>
-          <li><b>S15</b> Michael Lewis, Vishal Singh and Scott Fay (2006). Marketing Science. <a href="https://doi.org/10.1287/mksc.1050.0150" rel="noopener" target="_blank">An Empirical Study of the Impact of Nonlinear Shipping and Handling Fees on Purchase Incidence and Expenditure Decisions</a></li>
-          <li><b>S16</b> Rebecca Jen-Hui Wang, Edward Malthouse and Lakshman Krishnamurthi (2015). Journal of Retailing. <a href="https://doi.org/10.1016/j.jretai.2015.01.002" rel="noopener" target="_blank">On the Go: How Mobile Shopping Affects Customer Purchase Behavior</a></li>
-          <li><b>S17</b> Ni Huang, Probal Mojumder, Tianshu Sun, Jinchi Lv and Joseph M. Golden (2021). Information Systems Research. <a href="https://doi.org/10.1287/isre.2021.0999" rel="noopener" target="_blank">Not Registered? Please Sign Up First: A Randomized Field Experiment on the Ex Ante Registration Request</a></li>
-          <li><b>S18</b> Ron Kohavi, Roger Longbotham, Dan Sommerfield and Randal M. Henne (2009). Data Mining and Knowledge Discovery. <a href="https://doi.org/10.1007/s10618-008-0114-1" rel="noopener" target="_blank">Controlled experiments on the web: survey and practical guide</a></li>
-          <li><b>S19</b> Baymard Institute (updated 2025). Public industry research report. <a href="https://baymard.com/research-articles/current-state-product-list-and-filtering" rel="noopener" target="_blank">Product List UX 2025: 8 Common Pitfalls &amp; Best Practices (80% Have Serious Issues)</a></li>
-          <li><b>S20</b> Edward Scott (2024). Baymard Institute. Public industry research report. <a href="https://baymard.com/research-articles/checkout-2024-launch" rel="noopener" target="_blank">2024 E-Commerce Checkout: Expanded and Updated Checkout Research Findings</a></li>
-          <li><b>S21</b> Baymard Institute (updated 2026). Public industry research. <a href="https://baymard.com/blog/cart-abandonment-rate-statistics" rel="noopener" target="_blank">Cart Abandonment Rate Statistics</a></li>
-          <li><b>S22</b> Edward Scott, Baymard Institute (updated 2026). Public industry research. <a href="https://baymard.com/blog/current-state-ecommerce-product-page-ux" rel="noopener" target="_blank">The Current State of E-Commerce Product Page UX</a></li>
-          <li><b>S23</b> Google, Deloitte and 55 (2020). <a href="https://web.dev/case-studies/milliseconds-make-millions" rel="noopener" target="_blank">Milliseconds Make Millions</a></li>
-          <li><b>S24</b> Klaviyo (2026). <a href="https://www.klaviyo.com/blog/abandoned-cart-benchmarks" rel="noopener" target="_blank">Abandoned Cart Benchmark Report</a></li>
-          <li><b>S25</b> Spiegel Research Center, Northwestern University (2017). <a href="https://spiegel.medill.northwestern.edu/How-Online-Reviews-Influence-Sales" rel="noopener" target="_blank">How Online Reviews Influence Sales</a></li>
-          <li><b>S26</b> Jakob Nielsen, Nielsen Norman Group (2008). <a href="https://www.nngroup.com/articles/how-little-do-users-read/" rel="noopener" target="_blank">How Little Do Users Read?</a></li>
-          <li><b>S27</b> Shopify (2026), citing Dynamic Yield and Statista. <a href="https://www.shopify.com/blog/ecommerce-conversion-rate" rel="noopener" target="_blank">Ecommerce Conversion Rate</a></li>
-        </ol>
-      </details>
-      <p class="research-note">Journals, institutions and publishers are named only to identify cited work. None of them has reviewed, sponsored or endorsed this guide.</p>
-    </div>
-  </section>
-
-   -->
   <section class="wrap section research" id="research" aria-labelledby="research-title">
     <div class="head" data-reveal>
       <p class="eyebrow">The evidence behind each chapter</p>
@@ -549,39 +443,9 @@
   </section>
 
   
-  <!-- FIT -->
-  <section class="sand section" aria-labelledby="fit-title">
-    <div class="wrap">
-    <div class="head" data-reveal>
-      <p class="eyebrow">Before you buy</p>
-      <h2 id="fit-title">Is this guide <em>for you?</em></h2>
-    </div>
-    <div class="fit" data-reveal-group>
-      <div class="yes">
-        <h3>Written for</h3>
-        <ul>
-          <li>Independent store owners and operators</li>
-          <li>Small e-commerce teams</li>
-          <li>People evaluating a store’s product-page, offer or checkout decisions</li>
-          <li>Beginners who want to start with worksheets and fictional cases</li>
-          <li>E-commerce and conversion consultants reviewing client stores</li>
-        </ul>
-      </div>
-      <div class="no">
-        <h3>Not the right fit if you want</h3>
-        <ul>
-          <li>A guaranteed conversion lift</li>
-          <li>An automatic storefront fixer</li>
-          <li>A done-for-you agency</li>
-          <li>AI that manages a live store unattended</li>
-        </ul>
-      </div>
-    </div>
-    </div>
-  </section>
 
   <!-- FAQ -->
-  <section class="section" id="faq" aria-labelledby="faq-title">
+  <section class="section tone-2" id="faq" aria-labelledby="faq-title">
     <div class="wrap faq" data-reveal-group>
       <div>
         <p class="eyebrow">Using the guide</p>
@@ -652,11 +516,6 @@
   </div>
 </div>
 
-<dialog class="lightbox" id="lightbox" aria-label="Sample page">
-  <button class="close" type="button" aria-label="Close">×</button>
-  <img alt="">
-  <p></p>
-</dialog>
 
 <footer class="site-footer">
   <div class="wrap">
@@ -670,7 +529,7 @@
         <ul>
           <li><a href="../../index.html#library">All titles</a></li>
           <li><a href="#inside">What’s inside</a></li>
-          <li><a href="#samples">Sample pages</a></li>
+          <li><a href="#check">Free page check</a></li>
         </ul>
       </div>
       <div>

@@ -115,10 +115,10 @@ function buildBook(coverTex) {
 }
 
 /* ---------- 2. Hero: WebGL book, cursor-reactive copper dust, drag to turn ---------- */
-function initHero() {
-  const canvas = document.querySelector('[data-webgl-book]');
+function initHero(canvas) {
   if (!canvas) return;
   const stage = canvas.parentElement;
+  const passing = canvas.dataset.scroll === 'pass';
   const renderer = makeRenderer(canvas);
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
@@ -178,7 +178,7 @@ function initHero() {
     if (hasGSAP) {
       gsap.to(st, { intro: 1, duration: 2.2, ease: 'expo.out', delay: 0.15 });
       gsap.to(pm, { opacity: 1, duration: 2.6, ease: 'power2.out', delay: 0.4 });
-      ST.create({ trigger: stage.closest('.hero-shell') || stage, start: 'top top', end: 'bottom top', scrub: true, onUpdate: s => { st.scroll = s.progress; } });
+      ST.create({ trigger: passing ? stage : (stage.closest('.hero-shell') || stage), start: passing ? 'top bottom' : 'top top', end: 'bottom top', scrub: true, onUpdate: s => { st.scroll = passing ? (s.progress - 0.5) * 0.9 : s.progress; } });
     } else { st.intro = 1; pm.opacity = 0.85; }
   }
 
@@ -214,6 +214,80 @@ function initHero() {
       p[k] = x0 + off[k]; p[k + 1] = y0 + off[k + 1]; p[k + 2] = z0 + off[k + 2];
     }
     pg.attributes.position.needsUpdate = true;
+    renderer.render(scene, camera);
+  });
+}
+
+
+/* ---------- 2b. Home hero: copper particles that gather into the Nerovique diamond and scatter under the pointer ---------- */
+function initLogoField() {
+  const canvas = document.querySelector('[data-logo-field]');
+  if (!canvas) return;
+  const host = canvas.parentElement;
+  const renderer = makeRenderer(canvas);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
+  camera.position.set(0, 0, 16);
+  // sample the mark: a diamond outline with an inner diamond, drawn on a small canvas
+  const S = 240, c = document.createElement('canvas'); c.width = c.height = S;
+  const g = c.getContext('2d');
+  g.translate(S / 2, S / 2); g.rotate(Math.PI / 4);
+  g.strokeStyle = '#fff'; g.lineWidth = 11; g.strokeRect(-74, -74, 148, 148); g.lineWidth = 2; g.strokeRect(-96, -96, 192, 192);
+  g.fillStyle = '#fff'; g.fillRect(-26, -26, 52, 52);
+  const data = g.getImageData(0, 0, S, S).data, pts = [];
+  for (let y = 0; y < S; y += 2) for (let x = 0; x < S; x += 2) if (data[(y * S + x) * 4 + 3] > 128) pts.push([(x / S - 0.5) * 9, -(y / S - 0.5) * 9]);
+  const N = small ? 1500 : 3600;
+  const target = new Float32Array(N * 3), start = new Float32Array(N * 3), off = new Float32Array(N * 3), col = new Float32Array(N * 3), seed = new Float32Array(N), pos = new Float32Array(N * 3);
+  for (let i = 0; i < N; i++) {
+    const p = pts[(Math.random() * pts.length) | 0];
+    target.set([p[0] + (Math.random() - 0.5) * 0.12, p[1] + (Math.random() - 0.5) * 0.12, (Math.random() - 0.5) * 0.9], i * 3);
+    const a = Math.random() * Math.PI * 2, b = Math.acos(2 * Math.random() - 1), r = 9 + Math.random() * 7;
+    start.set([Math.sin(b) * Math.cos(a) * r, Math.sin(b) * Math.sin(a) * r, Math.cos(b) * r * 0.5], i * 3);
+    const cc = COPPER.clone().lerp(Math.random() < 0.3 ? TEAL : CREAM, Math.random() * 0.5);
+    col.set([cc.r, cc.g, cc.b], i * 3); seed[i] = Math.random() * 100;
+  }
+  pos.set(start);
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  const mat = new THREE.PointsMaterial({ size: small ? 0.12 : 0.1, map: softDot(), vertexColors: true, transparent: true, opacity: 1, depthWrite: false, blending: THREE.AdditiveBlending });
+  const field = new THREE.Points(geo, mat);
+  scene.add(field);
+  const st = { form: 0, scroll: 0, lx: 0, ly: 0 };
+  const ptr = new THREE.Vector2(9, 9), pw = new THREE.Vector3(99, 99, 0), ray = new THREE.Raycaster(), plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
+  host.addEventListener('pointermove', e => {
+    const r = canvas.getBoundingClientRect();
+    ptr.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    st.lx = (e.clientX - r.left) / r.width - 0.5; st.ly = (e.clientY - r.top) / r.height - 0.5;
+  });
+  host.addEventListener('pointerleave', () => { ptr.set(9, 9); st.lx = st.ly = 0; });
+  let ox = 0;
+  const resize = () => { fit(renderer, camera, host); const wide = camera.aspect > 1.1; const halfW = Math.tan(THREE.MathUtils.degToRad(17.5)) * 16 * camera.aspect; ox = wide ? Math.min(halfW * 0.5, 5.6) : 0; field.position.y = wide ? 0 : 3.2; field.scale.setScalar(wide ? 0.82 : 0.5); };
+  addEventListener('resize', resize); resize();
+  host.classList.add('field-on');
+  gsap.to(st, { form: 1, duration: 3.2, ease: 'expo.inOut', delay: 0.2 });
+  ST.create({ trigger: host, start: 'top top', end: 'bottom top', scrub: true, onUpdate: s => { st.scroll = s.progress; } });
+  let on = true; visibleWatcher(host, v => { on = v; });
+  const clock = new THREE.Clock();
+  renderer.setAnimationLoop(() => {
+    if (!on) return;
+    const t = clock.getElapsedTime(), f = st.form, sc = st.scroll;
+    field.position.x = ox;
+    field.rotation.y = Math.sin(t * 0.25) * 0.35 + st.lx * 0.5;
+    field.rotation.x = st.ly * 0.3;
+    mat.opacity = 1 - sc * 0.8;
+    ray.setFromCamera(ptr, camera); ray.ray.intersectPlane(plane, pw);
+    field.worldToLocal(pw);
+    const p = geo.attributes.position.array, burst = 1 + sc * 1.6;
+    for (let i = 0; i < N; i++) {
+      const k = i * 3, w = Math.sin(t * 0.8 + seed[i]) * 0.06;
+      const tx = lerp(start[k], target[k] * burst, f), ty = lerp(start[k + 1], target[k + 1] * burst, f), tz = lerp(start[k + 2], target[k + 2] + sc * (seed[i] % 6 - 3), f);
+      const dx = tx + off[k] - pw.x, dy = ty + off[k + 1] - pw.y, d2 = dx * dx + dy * dy;
+      if (d2 < 3.2) { const fo = (3.2 - d2) * 0.06; off[k] += dx * fo; off[k + 1] += dy * fo; off[k + 2] += fo * 0.8; }
+      off[k] *= 0.93; off[k + 1] *= 0.93; off[k + 2] *= 0.93;
+      p[k] = tx + off[k] + w; p[k + 1] = ty + off[k + 1] + w * 0.6; p[k + 2] = tz + off[k + 2];
+    }
+    geo.attributes.position.needsUpdate = true;
     renderer.render(scene, camera);
   });
 }
@@ -385,7 +459,10 @@ function initMotion() {
   });
 }
 
-if (canGL) { try { initHero(); } catch (e) { console.warn('nv3d hero off', e); } }
+if (canGL && hasGSAP) {
+  document.querySelectorAll('[data-webgl-book]').forEach(c => { try { initHero(c); } catch (e) { console.warn('nv3d book off', e); } });
+  try { initLogoField(); } catch (e) { console.warn('nv3d field off', e); }
+}
 try { initJourney(); } catch (e) { document.querySelector('[data-journey]')?.classList.add('j-static'); console.warn('nv3d journey off', e); }
 initMotion();
 if (hasGSAP) addEventListener('load', () => ST.refresh());

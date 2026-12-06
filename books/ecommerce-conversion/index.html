@@ -28,12 +28,12 @@
 <link rel="preload" href="../../assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/css/nv.css?v=20261130c">
 <link rel="stylesheet" href="../../assets/css/duo.css?v=20261205">
-<link rel="stylesheet" href="../../assets/css/nv3d.css?v=20261206b">
+<link rel="stylesheet" href="../../assets/css/nv3d.css?v=20261206c">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 <script defer src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.min.js"}}</script>
-<script type="module" src="../../assets/js/nv3d.js?v=20261206b"></script>
+<script type="module" src="../../assets/js/nv3d.js?v=20261206c"></script>
 <script defer src="../../assets/js/site-config.js?v=20261126"></script>
 <script defer src="../../assets/js/site.js?v=20261130"></script>
 <script defer src="../../assets/js/nv.js?v=20261130c"></script>
@@ -186,28 +186,48 @@
   </section>
 
   
-  <!-- JOURNEY · pinned 3D story: scattered screens → copper funnel → one clear page (the cover's idea) -->
-  <section class="journey j-static" id="journey" data-journey aria-labelledby="journey-title">
-    <div class="j-sticky">
-      <div class="j-view"><canvas aria-hidden="true"></canvas></div>
-      <div class="wrap j-head">
-        <p class="eyebrow">How the book is organised</p>
-        <h2 id="journey-title">From scattered tabs to <em>one clear page</em></h2>
+  <!-- JOURNEY · pinned UI story: one fictional product page, fixed chapter by chapter -->
+  <section class="jx jx-static s4" id="journey" data-journey aria-labelledby="journey-title">
+    <div class="jx-sticky">
+      <div class="wrap jx-grid">
+        <div class="jx-copy">
+          <p class="eyebrow">How the book is organised</p>
+          <h2 id="journey-title">From scattered tabs to <em>one clear page</em></h2>
+          <ol class="jx-steps">
+            <li class="jx-step" data-i="0"><button type="button" class="jx-tab"><b>01</b><span class="jx-ch">Chapters 1–2</span><span class="jx-t">Scattered</span></button><p>A shopper opens tabs, compares and leaves. The book starts by finding the step where the purchase breaks down and which options belong on the shortlist.</p></li>
+            <li class="jx-step" data-i="1"><button type="button" class="jx-tab"><b>02</b><span class="jx-ch">Chapters 3–4</span><span class="jx-t">Shortlist &amp; fit</span></button><p>Fewer, clearer choices. The page answers size, fit and compatibility, and shows what a buyer can inspect from a screen.</p></li>
+            <li class="jx-step" data-i="2"><button type="button" class="jx-tab"><b>03</b><span class="jx-ch">Chapters 5–8</span><span class="jx-t">Trust &amp; cost</span></button><p>Who the seller is, what the basket really costs, how a returning customer reorders on a phone and why people stop at checkout.</p></li>
+            <li class="jx-step" data-i="3"><button type="button" class="jx-tab"><b>04</b><span class="jx-ch">Chapters 9–12</span><span class="jx-t">One clear page</span></button><p>Say what the product is and why it is worth the price, then test one change and keep it only if the evidence supports it.</p></li>
+          </ol>
+        </div>
+
+        <figure class="jx-stage" aria-label="A fictional product page that improves at each stage">
+          <div class="jx-tabs" aria-hidden="true">
+            <span class="jx-ghost g1"><i></i>Kettle A · another store</span>
+            <span class="jx-ghost g2"><i></i>Kettle B · marketplace</span>
+            <span class="jx-ghost g3"><i></i>“best kettle” · search</span>
+          </div>
+          <div class="jx-win">
+            <div class="jx-bar"><i></i><i></i><i></i><span>fictional-store.example / kettle</span></div>
+            <div class="jx-body">
+              <div class="jx-media">
+                <svg class="jx-kettle" viewBox="0 0 120 100" aria-hidden="true"><path d="M30 88h52c6 0 9-4 9-10l-4-34c-1-8-7-13-15-13H42c-8 0-14 5-15 13l-4 34c0 6 3 10 7 10z" fill="currentColor"/><path d="M27 52C14 52 8 40 6 26c-1-5-3-8-6-9" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M89 40c10 0 15 8 15 18s-5 18-15 18" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><rect x="40" y="22" width="32" height="7" rx="3" fill="currentColor"/><circle cx="56" cy="17" r="5" fill="currentColor"/></svg>
+                <div class="jx-thumbs" data-from="2"><span></span><span></span><span></span></div>
+              </div>
+              <div class="jx-info">
+                <div class="jx-swap jx-title"><span class="jx-pin p1" data-fix="2"><i></i><em class="q">What is it, and why this one?</em><em class="a">Clear name and use</em></span><h3 data-until="1">Premium Kettle</h3><h3 data-from="2">Quiet 1.7 L kettle with keep-warm</h3></div>
+                <div class="jx-swap jx-text"><p data-until="1">The best kettle for every kitchen. Quality you can feel.</p><p data-from="2">Holds water at 80 °C for tea or coffee. Steel inside, no plastic taste.</p></div>
+                <div class="jx-group"><span class="jx-pin p2" data-fix="2"><i></i><em class="q">Which size? Will it fit?</em><em class="a">Size and fit answered</em></span><div class="jx-row jx-opts" data-from="2"><span class="jx-chip">1.0 L</span><span class="jx-chip is-on">1.7 L</span><span class="jx-fit">Fits under cabinets from 25 cm</span></div></div>
+                <div class="jx-group jx-buy"><span class="jx-pin p3" data-fix="3"><i></i><em class="q">What will it really cost?</em><em class="a">Total shown up front</em></span><div class="jx-swap jx-price"><p data-until="2"><b>$48</b> <small>Shipping calculated at checkout</small></p><p data-from="3"><b>$48</b> <small>+ $4.90 delivery · <strong>$52.90 total</strong></small></p></div>
+                <ul class="jx-trust" data-from="3"><li>Arrives Thu–Fri</li><li>30-day returns</li><li>Sold by Fictional Store · replies within a day</li></ul></div>
+                <div class="jx-cta"><span class="jx-pin p4" data-fix="4"><i></i><em class="q">Is this the best version?</em><em class="a">Tested before keeping</em></span><span class="jx-btn">Add to cart</span><span class="jx-test" data-from="4"><i></i>Headline B tested against A</span></div>
+              </div>
+            </div>
+          </div>
+          <figcaption class="jx-note">Fictional store and product. An illustration of the book’s structure, not a measured result.</figcaption>
+        </figure>
       </div>
-      <ol class="j-steps">
-        <li class="j-step is-active"><span class="j-ch">Chapters 1–2</span><h3>Scattered</h3><p>A shopper opens tabs, compares and leaves. The book starts by finding the step where the purchase breaks down and which options belong on the shortlist.</p></li>
-        <li class="j-step"><span class="j-ch">Chapters 3–4</span><h3>Shortlist &amp; fit</h3><p>Fewer, clearer choices. The page answers size, fit and compatibility, and shows what a buyer can inspect from a screen.</p></li>
-        <li class="j-step"><span class="j-ch">Chapters 5–8</span><h3>Trust &amp; cost</h3><p>Who the seller is, what the basket really costs, how a returning customer reorders on a phone and why people stop at checkout.</p></li>
-        <li class="j-step"><span class="j-ch">Chapters 9–12</span><h3>One clear page</h3><p>Say what the product is and why it is worth the price, then test one change and keep it only if the evidence supports it.</p></li>
-      </ol>
-      <p class="j-note">Fictional store and products. An illustration of the book’s structure, not a measured result.</p>
-      <nav class="j-dots" aria-label="Journey steps">
-        <span class="j-track" aria-hidden="true"><span class="j-fill"></span></span>
-        <button type="button" class="is-active" aria-current="step"><b>01</b><span>Scattered</span></button>
-        <button type="button"><b>02</b><span>Shortlist &amp; fit</span></button>
-        <button type="button"><b>03</b><span>Trust &amp; cost</span></button>
-        <button type="button"><b>04</b><span>One clear page</span></button>
-      </nav>
+      <div class="jx-rail" aria-hidden="true"><span></span></div>
     </div>
   </section>
 

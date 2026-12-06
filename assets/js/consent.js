@@ -63,7 +63,7 @@
     }
     panel.hidden = true;
     settings.setAttribute('aria-expanded', 'false');
-    settings.focus();
+    settings.focus({ preventScroll: true });
     if (value === 'allow') enable();
     else if (active) {
       window.fbq('consent', 'revoke');

@@ -28,11 +28,17 @@
 <link rel="preload" href="../../assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/css/nv.css?v=20261130c">
 <link rel="stylesheet" href="../../assets/css/duo.css?v=20261205">
+<link rel="stylesheet" href="../../assets/css/nv3d.css?v=20261206b">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script defer src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.min.js"}}</script>
+<script type="module" src="../../assets/js/nv3d.js?v=20261206b"></script>
 <script defer src="../../assets/js/site-config.js?v=20261126"></script>
 <script defer src="../../assets/js/site.js?v=20261130"></script>
 <script defer src="../../assets/js/nv.js?v=20261130c"></script>
 <script defer src="../../assets/js/pixel-config.js"></script>
-<script defer src="../../assets/js/consent.js"></script>
+<script defer src="../../assets/js/consent.js?v=20261206"></script>
 </head>
 <body data-accent="copper" data-duo="emerald">
 <a class="skip" href="#main">Skip to content</a>
@@ -82,6 +88,7 @@
       </div>
     </div>
     <figure class="book-stage">
+      <canvas class="webgl-book" data-webgl-book data-cover="../../assets/img/cover-800.webp" aria-hidden="true"></canvas>
       <div class="book3d float">
         <div class="glow" aria-hidden="true"></div>
         <div class="book">
@@ -94,6 +101,7 @@
         <div class="floor" aria-hidden="true"></div>
       </div>
       <figcaption>First Edition · Nerovique</figcaption>
+      <span class="drag-hint" aria-hidden="true">Drag to turn the book</span>
     </figure>
   </section>
   </div>
@@ -178,6 +186,31 @@
   </section>
 
   
+  <!-- JOURNEY · pinned 3D story: scattered screens → copper funnel → one clear page (the cover's idea) -->
+  <section class="journey j-static" id="journey" data-journey aria-labelledby="journey-title">
+    <div class="j-sticky">
+      <div class="j-view"><canvas aria-hidden="true"></canvas></div>
+      <div class="wrap j-head">
+        <p class="eyebrow">How the book is organised</p>
+        <h2 id="journey-title">From scattered tabs to <em>one clear page</em></h2>
+      </div>
+      <ol class="j-steps">
+        <li class="j-step is-active"><span class="j-ch">Chapters 1–2</span><h3>Scattered</h3><p>A shopper opens tabs, compares and leaves. The book starts by finding the step where the purchase breaks down and which options belong on the shortlist.</p></li>
+        <li class="j-step"><span class="j-ch">Chapters 3–4</span><h3>Shortlist &amp; fit</h3><p>Fewer, clearer choices. The page answers size, fit and compatibility, and shows what a buyer can inspect from a screen.</p></li>
+        <li class="j-step"><span class="j-ch">Chapters 5–8</span><h3>Trust &amp; cost</h3><p>Who the seller is, what the basket really costs, how a returning customer reorders on a phone and why people stop at checkout.</p></li>
+        <li class="j-step"><span class="j-ch">Chapters 9–12</span><h3>One clear page</h3><p>Say what the product is and why it is worth the price, then test one change and keep it only if the evidence supports it.</p></li>
+      </ol>
+      <p class="j-note">Fictional store and products. An illustration of the book’s structure, not a measured result.</p>
+      <nav class="j-dots" aria-label="Journey steps">
+        <span class="j-track" aria-hidden="true"><span class="j-fill"></span></span>
+        <button type="button" class="is-active" aria-current="step"><b>01</b><span>Scattered</span></button>
+        <button type="button"><b>02</b><span>Shortlist &amp; fit</span></button>
+        <button type="button"><b>03</b><span>Trust &amp; cost</span></button>
+        <button type="button"><b>04</b><span>One clear page</span></button>
+      </nav>
+    </div>
+  </section>
+
   <!-- BEFORE / AFTER -->
   <section class="section tone-2" id="compare" aria-labelledby="compare-title">
     <div class="wrap">
@@ -396,6 +429,7 @@
         <li>Data Mining and Knowledge Discovery</li>
         <li>Journal of Innovation &amp; Knowledge</li>
       </ul>
+      <div class="marquee" aria-hidden="true"><div class="marquee-row" data-marquee><span>Marketing Science</span><span>Information Systems Research</span><span>MIS Quarterly</span><span>Journal of Consumer Research</span><span>Journal of Marketing Research</span><span>Journal of Retailing</span><span>Experimental Economics</span><span>Baymard Institute</span><span>Nielsen Norman Group</span><span>Marketing Science</span><span>Information Systems Research</span><span>MIS Quarterly</span><span>Journal of Consumer Research</span><span>Journal of Marketing Research</span><span>Journal of Retailing</span><span>Experimental Economics</span><span>Baymard Institute</span><span>Nielsen Norman Group</span><span>Marketing Science</span><span>Information Systems Research</span><span>MIS Quarterly</span><span>Journal of Consumer Research</span><span>Journal of Marketing Research</span><span>Journal of Retailing</span><span>Experimental Economics</span><span>Baymard Institute</span><span>Nielsen Norman Group</span><span>Marketing Science</span><span>Information Systems Research</span><span>MIS Quarterly</span><span>Journal of Consumer Research</span><span>Journal of Marketing Research</span><span>Journal of Retailing</span><span>Experimental Economics</span><span>Baymard Institute</span><span>Nielsen Norman Group</span></div></div>
       <p class="research-label">Industry research</p>
       <ul class="journals">
         <li>Baymard Institute<small>×4</small></li>

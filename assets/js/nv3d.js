@@ -292,153 +292,46 @@ function initLogoField() {
   });
 }
 
-/* ---------- 3. Journey: scattered screens → copper funnel → one clear page ---------- */
-function screenTexture(i) {
-  const c = document.createElement('canvas'); c.width = 256; c.height = 320;
-  const g = c.getContext('2d');
-  const hues = ['#1b2438', '#22314d', '#1a3b38', '#2b2236', '#30261c'];
-  g.fillStyle = hues[i % hues.length]; g.fillRect(0, 0, 256, 320);
-  g.fillStyle = 'rgba(255,255,255,.08)'; g.fillRect(0, 0, 256, 26);
-  ['#e86b5f', '#e8b95f', '#6bd18a'].forEach((cl, j) => { g.fillStyle = cl; g.beginPath(); g.arc(14 + j * 13, 13, 4, 0, 7); g.fill(); });
-  g.fillStyle = 'rgba(243,237,225,.14)'; g.fillRect(18, 40, 220, 120);
-  g.fillStyle = 'rgba(227,163,111,.55)'; g.beginPath(); g.arc(128, 100, 30 + (i % 3) * 6, 0, 7); g.fill();
-  g.fillStyle = 'rgba(243,237,225,.75)'; g.fillRect(18, 176, 150 - (i % 4) * 18, 14);
-  g.fillStyle = 'rgba(243,237,225,.35)'; for (let r = 0; r < 4; r++) g.fillRect(18, 202 + r * 14, 210 - ((i + r) % 3) * 40, 6);
-  g.fillStyle = 'rgba(243,237,225,.55)'; g.fillRect(18, 272, 90, 26);
-  g.fillStyle = '#fff'; g.font = '600 13px Inter, sans-serif'; g.fillText('$' + (19 + i * 7), 190, 290);
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
-}
-function clearPageTexture() {
-  const c = document.createElement('canvas'); c.width = 640; c.height = 800;
-  const g = c.getContext('2d');
-  const bg = g.createLinearGradient(0, 0, 0, 800); bg.addColorStop(0, '#f6f1e7'); bg.addColorStop(1, '#ece3d2');
-  g.fillStyle = bg; g.fillRect(0, 0, 640, 800);
-  g.fillStyle = '#0d1321'; g.fillRect(0, 0, 640, 54);
-  g.fillStyle = '#e3a36f'; g.font = '600 20px Inter, sans-serif'; g.fillText('fictional-store.example', 28, 34);
-  g.fillStyle = '#dcd2bf'; roundRect(g, 40, 84, 560, 300, 22); g.fill();
-  // kettle silhouette
-  g.fillStyle = '#0d1321'; g.save(); g.translate(250, 140); g.scale(1.6, 1.6);
-  g.beginPath(); g.moveTo(30, 88); g.lineTo(82, 88); g.quadraticCurveTo(91, 88, 91, 78); g.lineTo(87, 44); g.quadraticCurveTo(86, 31, 72, 31); g.lineTo(42, 31); g.quadraticCurveTo(28, 31, 27, 44); g.lineTo(23, 78); g.quadraticCurveTo(23, 88, 30, 88); g.fill();
-  g.lineWidth = 6; g.strokeStyle = '#0d1321'; g.lineCap = 'round'; g.beginPath(); g.moveTo(89, 40); g.quadraticCurveTo(104, 44, 104, 58); g.quadraticCurveTo(104, 76, 89, 76); g.stroke();
-  g.beginPath(); g.moveTo(27, 52); g.quadraticCurveTo(10, 46, 4, 22); g.stroke(); g.restore();
-  g.fillStyle = '#7a6a55'; g.font = '500 18px Inter, sans-serif'; g.fillText('22 cm', 520, 360);
-  g.fillStyle = '#5b6170'; g.font = '500 19px Inter, sans-serif'; g.fillText('Gooseneck pour-over kettle · 0.8 L', 40, 430);
-  g.fillStyle = '#0d1321'; g.font = '400 44px "Instrument Serif", Georgia, serif'; g.fillText('Gooseneck Kettle, Matte Black', 40, 482);
-  g.fillStyle = '#39404f'; g.font = '400 19px Inter, sans-serif';
-  ['Stainless steel, 0.8 L', 'Gas, electric and induction', '22 × 26 cm · 640 g'].forEach((s, i) => { g.fillText('•  ' + s, 40, 526 + i * 30); });
-  g.fillStyle = '#e9dcc6'; roundRect(g, 40, 622, 560, 60, 14); g.fill();
-  g.fillStyle = '#0d1321'; g.font = '600 20px Inter, sans-serif'; g.fillText('Total to your door $53', 60, 660);
-  g.fillStyle = '#5b6170'; g.font = '400 17px Inter, sans-serif'; g.fillText('Kettle $48 · Shipping $5', 340, 660);
-  const bt = g.createLinearGradient(0, 700, 0, 760); bt.addColorStop(0, '#c97b3f'); bt.addColorStop(1, '#a95a26');
-  g.fillStyle = bt; roundRect(g, 40, 700, 560, 62, 31); g.fill();
-  g.fillStyle = '#fffaf2'; g.font = '600 21px Inter, sans-serif'; g.textAlign = 'center'; g.fillText('Add to basket · $53 total', 320, 739);
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
-}
-function roundRect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
-
+/* ---------- 3. Journey: one fictional product page, fixed chapter by chapter (DOM + ScrollTrigger) ---------- */
 function initJourney() {
   const sec = document.querySelector('[data-journey]');
   if (!sec) return;
-  if (!canGL || !hasGSAP) { sec.classList.add('j-static'); return; }
-  sec.classList.remove('j-static');
-  const canvas = sec.querySelector('canvas');
-  const view = sec.querySelector('.j-view');
-  const renderer = makeRenderer(canvas);
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
-  camera.position.set(0, 0.4, 14);
-  lights(scene);
-
-  // funnel: a copper lathe, open at both ends
-  const prof = [];
-  for (let i = 0; i <= 24; i++) { const t = i / 24; prof.push(new THREE.Vector2(0.35 + Math.pow(t, 2.2) * 3.1, -1.6 + t * 3.4)); }
-  const funnelMat = new THREE.MeshStandardMaterial({ color: '#e0a06a', emissive: '#3a1c08', metalness: 0.6, roughness: 0.32, side: THREE.DoubleSide, transparent: true, opacity: 0 });
-  const funnel = new THREE.Mesh(new THREE.LatheGeometry(prof, 96), funnelMat);
-  const wire = new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.LatheGeometry(prof, 32)), new THREE.LineBasicMaterial({ color: '#f0c497', transparent: true, opacity: 0 }));
-  const funnelG = new THREE.Group(); funnelG.add(funnel, wire); funnelG.position.y = -0.2; funnelG.rotation.x = 0.32; scene.add(funnelG);
-
-  // scattered screens
-  const M = small ? 9 : 12, screens = [];
-  const rnd = (a, b) => a + Math.random() * (b - a);
-  for (let i = 0; i < M; i++) {
-    const mat = new THREE.MeshStandardMaterial({ map: screenTexture(i), roughness: 0.5, metalness: 0.05, transparent: true, side: THREE.DoubleSide });
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 2), mat);
-    const a = (i / M) * Math.PI * 2;
-    m.userData = {
-      s0: { p: new THREE.Vector3(rnd(-6.5, 6.5) * (small ? 0.55 : 1), rnd(-3, 4.2), rnd(-4, 2)), r: new THREE.Euler(rnd(-.6, .6), rnd(-1, 1), rnd(-.5, .5)), o: 1, s: 1 },
-      s1: { p: new THREE.Vector3(Math.cos(a) * 4.4, 2.6 + Math.sin(a * 2) * 0.35, Math.sin(a) * 2.2), r: new THREE.Euler(0, -a + Math.PI / 2, 0), o: i % 3 === 0 ? 0.22 : 1, s: 0.85 },
-      s2: { p: new THREE.Vector3(Math.cos(a) * 0.4, -1.4, Math.sin(a) * 0.3), r: new THREE.Euler(0.4, -a, 0), o: 0, s: 0.15 },
-      phase: Math.random() * 6
-    };
-    screens.push(m); scene.add(m);
-  }
-  // the one clear page
-  const pageMat = new THREE.MeshStandardMaterial({ map: clearPageTexture(), roughness: 0.6, transparent: true, opacity: 0 });
-  const page = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 4), pageMat); scene.add(page);
-  const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: softDot(), color: '#e3a36f', transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
-  glow.scale.set(9, 9, 1); glow.position.z = -1; scene.add(glow);
-
-  const steps = [...sec.querySelectorAll('.j-step')];
-  const dots = [...sec.querySelectorAll('.j-dots button')];
-  const fill = sec.querySelector('.j-dots .j-fill');
-  let prog = 0, active = -1;
-  const look = { x: 0, y: 0 };
-  view.addEventListener('pointermove', e => { const r = view.getBoundingClientRect(); look.x = (e.clientX - r.left) / r.width - 0.5; look.y = (e.clientY - r.top) / r.height - 0.5; });
-
+  if (!hasGSAP || reduce) return; // keeps the static finished page + chapter list
+  sec.classList.remove('jx-static');
+  const steps = [...sec.querySelectorAll('.jx-step')];
+  const list = sec.querySelector('.jx-steps');
+  const win = sec.querySelector('.jx-win');
+  let active = -1;
+  const set = idx => {
+    if (idx === active) return;
+    active = idx;
+    sec.classList.remove('s1', 's2', 's3', 's4');
+    sec.classList.add('s' + (idx + 1));
+    steps.forEach((el, i) => { el.classList.toggle('is-active', i === idx); el.querySelector('.jx-tab').setAttribute('aria-current', i === idx ? 'step' : 'false'); });
+  };
+  set(0);
   const trig = ST.create({
-    trigger: sec, start: 'top top', end: 'bottom bottom', scrub: 0.6,
+    trigger: sec, start: 'top top', end: 'bottom bottom',
     onUpdate: s => {
-      prog = s.progress;
-      const idx = clamp(Math.floor(prog * 4), 0, 3);
-      if (fill) fill.style.transform = `scaleX(${prog})`;
-      if (idx !== active) {
-        active = idx;
-        steps.forEach((el, i) => el.classList.toggle('is-active', i === idx));
-        dots.forEach((b, i) => { b.classList.toggle('is-active', i === idx); b.classList.toggle('is-done', i < idx); b.setAttribute('aria-current', i === idx ? 'step' : 'false'); });
-      }
+      sec.style.setProperty('--p', s.progress.toFixed(4));
+      list.style.setProperty('--p', s.progress.toFixed(4));
+      set(clamp(Math.floor(s.progress * 4 + 0.08), 0, 3));
     }
   });
-  dots.forEach((b, i) => b.addEventListener('click', () => {
-    const y = trig.start + (trig.end - trig.start) * ((i + 0.5) / 4);
-    lenis ? lenis.scrollTo(y, { duration: 1.6 }) : scrollTo({ top: y, behavior: 'smooth' });
+  // the window settles in as the section arrives
+  gsap.fromTo(win, { y: 60, scale: 0.94, rotateX: 8, opacity: 0.4 }, { y: 0, scale: 1, rotateX: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: sec, start: 'top 85%', end: 'top top', scrub: 0.6 } });
+  if (fine) {
+    const stage = sec.querySelector('.jx-stage');
+    const rx = gsap.quickTo(win, 'rotationX', { duration: 0.8, ease: 'power3.out' });
+    const ry = gsap.quickTo(win, 'rotationY', { duration: 0.8, ease: 'power3.out' });
+    gsap.set(stage, { perspective: 1400 });
+    stage.addEventListener('pointermove', e => { const r = stage.getBoundingClientRect(); ry(((e.clientX - r.left) / r.width - 0.5) * 5); rx(-((e.clientY - r.top) / r.height - 0.5) * 4); });
+    stage.addEventListener('pointerleave', () => { rx(0); ry(0); });
+  }
+  steps.forEach((el, i) => el.querySelector('.jx-tab').addEventListener('click', () => {
+    const y = trig.start + (trig.end - trig.start) * ((i + 0.45) / 4);
+    lenis ? lenis.scrollTo(y, { duration: 1.4 }) : scrollTo({ top: y, behavior: 'smooth' });
   }));
-
-  const resize = () => { fit(renderer, camera, view); camZ = 14 * Math.pow(Math.max(1, 1.25 / camera.aspect), 0.8); camY = camera.aspect < 1 ? 1.6 : 0.4; };
-  let camZ = 14, camY = 0.4;
-  addEventListener('resize', resize); resize();
-  let on = false; visibleWatcher(sec, v => { on = v; if (v) resize(); });
-  const clock = new THREE.Clock();
-  const tmpQ = new THREE.Quaternion(), qa = new THREE.Quaternion(), qb = new THREE.Quaternion();
-  renderer.setAnimationLoop(() => {
-    if (!on) return;
-    const t = clock.getElapsedTime();
-    // stage n is "held" in the middle of its quarter; transitions happen around the boundaries
-    const band = (a, b) => smooth(clamp((prog - a) / (b - a), 0, 1));
-    const a1 = band(0.14, 0.3), a2 = band(0.44, 0.78), a3 = band(0.79, 0.9);
-    screens.forEach(m => {
-      const u = m.userData, f = Math.sin(t * 0.7 + u.phase) * 0.12;
-      const p1 = u.s0.p.clone().lerp(u.s1.p, a1), p = p1.lerp(u.s2.p, a2);
-      m.position.set(p.x, p.y + f * (1 - a2), p.z);
-      qa.setFromEuler(u.s0.r); qb.setFromEuler(u.s1.r); tmpQ.slerpQuaternions(qa, qb, a1); qb.setFromEuler(u.s2.r); tmpQ.slerp(qb, a2);
-      m.quaternion.copy(tmpQ);
-      m.scale.setScalar(lerp(lerp(u.s0.s, u.s1.s, a1), u.s2.s, a2));
-      m.material.opacity = lerp(lerp(u.s0.o, u.s1.o, a1), u.s2.o, smooth(clamp((a2 - 0.55) / 0.45, 0, 1)));
-      m.visible = m.material.opacity > 0.01;
-    });
-    funnelMat.opacity = smooth(clamp(a1 * 1.2, 0, 1)) * (1 - a3 * 0.75) * 0.92;
-    wire.material.opacity = funnelMat.opacity * 0.35;
-    funnelG.scale.setScalar(lerp(0.6, 1, a1) * lerp(1, 0.7, a3));
-    funnelG.rotation.y = t * 0.25;
-    funnelG.position.y = lerp(-0.2, -3.2, a3);
-    page.material.opacity = a3;
-    page.position.set(0, lerp(-2.6, 0.15, a3), lerp(-2, 1.2, a3));
-    page.rotation.set(lerp(0.6, 0, a3) + look.y * 0.12, look.x * 0.3 + Math.sin(t * 0.5) * 0.04, 0);
-    page.scale.setScalar(lerp(0.3, 1, a3));
-    glow.material.opacity = 0.18 + a3 * 0.4 + a2 * 0.25 * (1 - a3);
-    glow.position.y = lerp(-1.2, 0.2, a3);
-    camera.position.set(look.x * 0.8, camY - look.y * 0.5, camZ); camera.lookAt(0, camY - 0.2, 0);
-    renderer.render(scene, camera);
-  });
 }
 
 /* ---------- 4. Micro-interactions: reversible reveals, scrubbed marquee, magnetic CTAs ---------- */
@@ -463,6 +356,6 @@ if (canGL && hasGSAP) {
   document.querySelectorAll('[data-webgl-book]').forEach(c => { try { initHero(c); } catch (e) { console.warn('nv3d book off', e); } });
   try { initLogoField(); } catch (e) { console.warn('nv3d field off', e); }
 }
-try { initJourney(); } catch (e) { document.querySelector('[data-journey]')?.classList.add('j-static'); console.warn('nv3d journey off', e); }
+try { initJourney(); } catch (e) { document.querySelector('[data-journey]')?.classList.add('jx-static', 's4'); console.warn('nv3d journey off', e); }
 initMotion();
 if (hasGSAP) addEventListener('load', () => ST.refresh());

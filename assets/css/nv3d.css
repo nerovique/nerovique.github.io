@@ -204,3 +204,15 @@ html.has-lenis, html.has-lenis body { scroll-behavior: auto !important; }
 .principles--glass { gap: 1rem; background: none; border: 0; overflow: visible; }
 .principles--glass > div { padding: 1.6rem 1.5rem 1.7rem; border-radius: 22px; background: linear-gradient(160deg, rgba(255,255,255,.07), rgba(255,255,255,.015)); border: 1px solid rgba(243,237,225,.12); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); transition: transform .7s cubic-bezier(.16,1,.3,1), border-color .4s; }
 .principles--glass > div:hover { background: linear-gradient(160deg, rgba(255,255,255,.1), rgba(255,255,255,.03)); transform: translateY(-4px) perspective(900px) rotateX(3deg); border-color: rgba(227,163,111,.35); }
+
+/* ---------- Editorial photos (6 Dec): wide bands with soft parallax, section backdrops, photo cards ---------- */
+.photo-band { position: relative; margin: clamp(1.4rem, 3vw, 2.4rem) 0 clamp(1.6rem, 3.4vw, 2.8rem); aspect-ratio: var(--ar, 16 / 7); border-radius: 22px; overflow: hidden; background: var(--paper-2); box-shadow: 0 0 0 1px rgba(243,237,225,.1), 0 40px 80px -40px rgba(0,0,0,.8); isolation: isolate; }
+.photo-band img { position: absolute; left: 0; top: -9%; width: 100%; height: 118%; object-fit: cover; object-position: var(--pos, 50% 50%); }
+.photo-band::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(180deg, transparent 60%, rgba(13,19,33,.35)); pointer-events: none; }
+@media (max-width: 720px) { .photo-band { aspect-ratio: 4 / 3; border-radius: 16px; } }
+.section-photo { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
+.section-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; opacity: .5; }
+.section-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--night) 8%, rgba(8,13,24,.72) 45%, rgba(8,13,24,.55)), linear-gradient(0deg, var(--night), transparent 35%, transparent 70%, var(--night)); }
+.card-media--photo { padding: 0; background: var(--paper-2); }
+.card-media--photo img { width: 100%; height: 100%; object-fit: cover; object-position: 52% 50%; box-shadow: none; border-radius: 0; }
+.card:hover .card-media--photo img { transform: scale(1.04); }

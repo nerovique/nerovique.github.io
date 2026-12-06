@@ -340,6 +340,9 @@ function initMotion() {
   gsap.utils.toArray('[data-gsap-rise]').forEach(el => {
     gsap.fromTo(el, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 86%', toggleActions: 'play none none reverse' } });
   });
+  gsap.utils.toArray('[data-parallax] img').forEach(img => {
+    gsap.fromTo(img, { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: 0.6 } });
+  });
   gsap.utils.toArray('[data-marquee]').forEach(row => {
     const dir = row.dataset.marquee === 'rtl' ? -1 : 1;
     gsap.fromTo(row, { xPercent: dir > 0 ? 0 : -25 }, { xPercent: dir > 0 ? -25 : 0, ease: 'none', scrollTrigger: { trigger: row, start: 'top bottom', end: 'bottom top', scrub: 0.8 } });

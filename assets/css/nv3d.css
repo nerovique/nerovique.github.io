@@ -23,7 +23,7 @@ html.has-lenis, html.has-lenis body { scroll-behavior: auto !important; }
 }
 
 /* ---------- Journey: pinned UI story (one fictional product page, fixed chapter by chapter) ---------- */
-.jx { position: relative; height: 430vh; --em: #3fb19b; --em-2: #2f8f7c; --cu: #d98a4e; --ease-ui: cubic-bezier(.2, .8, .2, 1); }
+.jx { position: relative; height: 320vh; --em: #3fb19b; --em-2: #2f8f7c; --cu: #d98a4e; --ease-ui: cubic-bezier(.2, .8, .2, 1); }
 .jx-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; align-items: center; overflow: hidden; isolation: isolate; }
 .jx-sticky::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(55% 60% at 72% 52%, rgba(21, 81, 74, .42), transparent 70%), radial-gradient(35% 40% at 18% 85%, rgba(227, 163, 111, .08), transparent 70%); }
 .jx-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 5.5rem); align-items: center; padding-top: calc(var(--header-h) * .6); }
@@ -36,7 +36,7 @@ html.has-lenis, html.has-lenis body { scroll-behavior: auto !important; }
 .jx-tab { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: grid; grid-template-columns: 2.2rem 1fr; grid-template-areas: "n ch" "n t"; column-gap: .2rem; padding: .7rem .2rem; border-radius: 12px; color: var(--muted); transition: color .5s var(--ease-ui); }
 .jx-tab:focus-visible { outline: 2px solid var(--copper-3); outline-offset: 3px; }
 .jx-tab b { grid-area: n; font: 600 var(--fs-xs)/1 var(--sans); letter-spacing: .06em; padding-top: .35rem; color: inherit; transition: color .5s var(--ease-ui); }
-.jx-ch { grid-area: ch; font-size: var(--fs-xs); letter-spacing: .14em; text-transform: uppercase; opacity: .75; }
+.jx-ch { grid-area: ch; font-size: var(--fs-xs); letter-spacing: .14em; text-transform: uppercase; opacity: 1; }
 .jx-t { grid-area: t; font: 400 clamp(1.35rem, 1.1rem + .8vw, 1.85rem)/1.15 var(--serif); }
 .jx-tab:hover { color: var(--ink-2); }
 .jx-step p { margin: 0 0 0 2.4rem; max-width: 42ch; color: var(--on-dark-2); font-size: var(--fs-sm); line-height: 1.6; display: grid; grid-template-rows: 0fr; opacity: 0; overflow: hidden; transition: grid-template-rows .7s var(--ease-ui), opacity .5s var(--ease-ui), margin .7s var(--ease-ui); }
@@ -117,7 +117,7 @@ html.has-lenis, html.has-lenis body { scroll-behavior: auto !important; }
 .jx-rail { display: none; }
 
 @media (max-width: 960px) {
-  .jx { height: 400vh; }
+  .jx { height: 300vh; }
   .jx-sticky { align-items: start; }
   .jx-grid { grid-template-columns: 1fr; gap: .9rem; padding-top: calc(var(--header-h) + .6rem); }
   .jx-copy { display: contents; }

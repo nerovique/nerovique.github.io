@@ -45,7 +45,8 @@ body[data-duo="emerald"] .tone-2 {
   --line: rgba(243, 237, 225, .14);
   --line-2: rgba(243, 237, 225, .24);
   --forest: rgba(8, 13, 24, .55);
-  --muted: #b3b9bf;
+  --muted: #d9ece8;
+  --ink-2: #e6f1ee;
 }
 
 /* ---- Modern touches on colour 1 bands ---- */

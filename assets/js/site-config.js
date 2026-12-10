@@ -8,7 +8,7 @@ window.NEROVIQUE_CONFIG = {
     "ecommerce-conversion": {
       checkoutUrl: "https://buy.polar.sh/polar_cl_JZ0wuhR40mWg1V3njIMzENAClpZTswOwK9mdK3xacd7",
       closedLabel: "Checkout opens soon",
-      openLabel: "Buy now · USD 59.90"
+      openLabel: "Buy now · USD 44.90"
     }
   }
 };

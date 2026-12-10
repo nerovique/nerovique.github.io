@@ -447,3 +447,21 @@ p.label,.kit-card>p.label,.title-card p.label,.more p.label{color:var(--copper-2
 .mock-body{grid-template-columns:minmax(0,340px) minmax(0,1fr)}
 @media (max-width:760px){.mock-body{grid-template-columns:minmax(0,1fr)}.mock-media{max-width:200px}}
 @media (max-width:400px){.nav{gap:12px}.mark{font-size:24px}.nav .btn{padding:0 14px}}
+
+/* research: compact ticker */
+.research.band{padding:clamp(48px,6vw,80px) 0}
+.research-head{margin-bottom:24px}
+.research-head .label{margin:0 0 10px}
+.research-head h2{font-size:clamp(28px,3vw,40px)}
+.research-head h2 em{color:var(--em-2)}
+.ticker{overflow:hidden;border-block:1px solid var(--line-2);background:var(--paper);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.ticker-track{display:flex;width:max-content;animation:tick 60s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker-row{display:flex;flex:none}
+.ticker-row span{display:inline-flex;align-items:center;gap:6px;padding:18px 0;font:400 clamp(20px,2vw,24px)/1 var(--serif);white-space:nowrap;color:var(--ink)}
+.ticker-row span::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--copper);margin:0 28px}
+.ticker-row small{font:600 12px/1 var(--sans);color:var(--copper-2)}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ticker{overflow-x:auto}.ticker-track{animation:none}}
+.research .sources{margin-top:18px;border-top:0}
+.research .research-note{margin:8px 0 0}

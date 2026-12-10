@@ -139,7 +139,7 @@ ul,ol{margin:0;padding:0}
 .pain-answer p{margin:0;color:rgba(243,236,223,.85)}
 
 /* where the sale breaks: four stops */
-.route{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line-2)}
+.route{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line-2)}
 .route li{padding:26px 24px 8px 0;position:relative}
 .route li+li{padding-left:24px;border-left:1px solid var(--line)}
 .route li::before{content:"";position:absolute;top:-6px;left:0;width:11px;height:11px;border-radius:50%;background:var(--paper);border:2px solid var(--em)}
@@ -394,6 +394,8 @@ body.has-buybar .cookie{bottom:86px}
   .route li:nth-child(3){padding-left:0;border-left:0}
   .route li:nth-child(3)::before{left:0}
   .route li:nth-child(n+3){border-top:1px solid var(--line);margin-top:10px}
+  .route li:nth-child(5){padding-left:0;border-left:0}
+  .route li:nth-child(5)::before{left:0}
   .facts{grid-template-columns:repeat(3,minmax(0,1fr))}
   .facts div:nth-child(4){border-left:0}
   .facts div:nth-child(n+4){border-top:1px solid var(--line)}
